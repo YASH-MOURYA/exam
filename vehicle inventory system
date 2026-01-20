@@ -1,0 +1,84 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Base class
+class Vehicle {
+public:
+    int vehicleID;
+    string brand;
+    float price;
+
+    void inputDetails() {
+        cout << "Enter Vehicle ID: ";
+        cin >> vehicleID;
+
+        cout << "Enter Brand: ";
+        cin >> brand;
+
+        cout << "Enter Price: ";
+        cin >> price;
+    }
+
+    void displayDetails() {
+        cout << "Vehicle ID: " << vehicleID << endl;
+        cout << "Brand: " << brand << endl;
+        cout << "Price: " << price << endl;
+    }
+};
+
+// Derived class
+class ElectricVehicle : public Vehicle {
+public:
+    float batteryCapacity;
+    float chargingTime;
+
+    void inputDetails() {
+        Vehicle::inputDetails();
+
+        cout << "Enter Battery Capacity (kWh): ";
+        cin >> batteryCapacity;
+
+        cout << "Enter Charging Time (hours): ";
+        cin >> chargingTime;
+    }
+
+    void displayDetails() {
+        Vehicle::displayDetails();
+        cout << "Battery Capacity: " << batteryCapacity << " kWh" << endl;
+        cout << "Charging Time: " << chargingTime << " hours" << endl;
+    }
+
+    bool isFastAndHighCapacity() {
+        return (batteryCapacity > 50 && chargingTime < 2);
+    }
+};
+
+int main() {
+    ElectricVehicle ev[3];
+
+    // Input details
+    cout << "Enter details for 3 Electric Vehicles\n";
+    for(int i = 0; i < 3; i++) {
+        cout << "\nVehicle " << i + 1 << ":\n";
+        ev[i].inputDetails();
+    }
+
+    // Display all vehicles
+    cout << "\n--- All Electric Vehicles ---\n";
+    for(int i = 0; i < 3; i++) {
+        cout << "\nVehicle " << i + 1 << " Details:\n";
+        ev[i].displayDetails();
+    }
+
+    // Display filtered vehicles
+    cout << "\n--- Vehicles with Battery > 50 kWh and Charging Time < 2 hours ---\n";
+    for(int i = 0; i < 3; i++) {
+        if(ev[i].isFastAndHighCapacity()) {
+            cout << "\nVehicle " << i + 1 << ":\n";
+            ev[i].displayDetails();
+        }
+    }
+
+    return 0;
+}
