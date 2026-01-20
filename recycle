@@ -1,0 +1,124 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Base class
+class ElectronicItem {
+public:
+    string itemName;
+    float weight;
+    string originCity;
+
+    void inputBase() {
+        cout << "Enter Item Name: ";
+        cin >> itemName;
+
+        cout << "Enter Weight: ";
+        cin >> weight;
+
+        cout << "Enter Origin City: ";
+        cin >> originCity;
+    }
+
+    void displayBase() {
+        cout << "Item Name: " << itemName << endl;
+        cout << "Weight: " << weight << endl;
+        cout << "Origin City: " << originCity << endl;
+    }
+};
+
+// Derived class 1
+class HomeAppliance : public ElectronicItem {
+public:
+    int powerRating;
+    float recyclablePlasticPercent;
+
+    void input() {
+        inputBase();
+        cout << "Enter Power Rating: ";
+        cin >> powerRating;
+
+        cout << "Enter Recyclable Plastic Percent: ";
+        cin >> recyclablePlasticPercent;
+    }
+
+    void display() {
+        displayBase();
+        cout << "Power Rating: " << powerRating << endl;
+        cout << "Recyclable Plastic %: " << recyclablePlasticPercent << endl;
+    }
+};
+
+// Derived class 2
+class MobileDevice : public ElectronicItem {
+public:
+    int batteryCapacity;
+    bool hasScreenCrack;
+
+    void input() {
+        inputBase();
+        cout << "Enter Battery Capacity (mAh): ";
+        cin >> batteryCapacity;
+
+        cout << "Has Screen Crack (1-Yes / 0-No): ";
+        cin >> hasScreenCrack;
+    }
+
+    void display() {
+        displayBase();
+        cout << "Battery Capacity: " << batteryCapacity << endl;
+        cout << "Screen Crack: " << (hasScreenCrack ? "Yes" : "No") << endl;
+    }
+};
+
+int main() {
+    HomeAppliance h[2];
+    MobileDevice m[2];
+
+    // Input Home Appliances
+    cout << "\nEnter Home Appliance Details\n";
+    for(int i = 0; i < 2; i++) {
+        cout << "\nHome Appliance " << i + 1 << ":\n";
+        h[i].input();
+    }
+
+    // Input Mobile Devices
+    cout << "\nEnter Mobile Device Details\n";
+    for(int i = 0; i < 2; i++) {
+        cout << "\nMobile Device " << i + 1 << ":\n";
+        m[i].input();
+    }
+
+    // Display all items
+    cout << "\n--- All Home Appliances ---\n";
+    for(int i = 0; i < 2; i++) {
+        h[i].display();
+        cout << endl;
+    }
+
+    cout << "\n--- All Mobile Devices ---\n";
+    for(int i = 0; i < 2; i++) {
+        m[i].display();
+        cout << endl;
+    }
+
+    // List mobile devices with battery > 3000
+    cout << "\nMobile Devices with Battery Capacity > 3000 mAh:\n";
+    for(int i = 0; i < 2; i++) {
+        if(m[i].batteryCapacity > 3000) {
+            cout << m[i].itemName << endl;
+        }
+    }
+
+    // Count home appliances with recyclable plastic > 70%
+    int count = 0;
+    for(int i = 0; i < 2; i++) {
+        if(h[i].recyclablePlasticPercent > 70) {
+            count++;
+        }
+    }
+
+    cout << "\nHome Appliances with > 70% recyclable plastic: " << count << endl;
+
+    return 0;
+}
